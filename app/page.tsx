@@ -1,4 +1,5 @@
 import { ApartmentCatalog } from "../components/apartment-catalog";
+import { ArrowIcon } from "../components/arrow-icon";
 import { Navigation } from "../components/navigation";
 import { SiteMotion } from "../components/site-motion";
 import { LivingGallery } from "../components/living-gallery";
@@ -32,7 +33,7 @@ export default function Home() {
               Квартиры в готовом доме в Нижнекамске.
             </p>
             <a className="button button-rust" href="#apartments">
-              Выбрать планировку <span aria-hidden="true">↗</span>
+              Выбрать планировку <ArrowIcon />
             </a>
           </div>
           <figure className="hero-building">
@@ -102,7 +103,7 @@ export default function Home() {
                 href="#apartments"
                 aria-label="Выбрать планировку"
               >
-                <span aria-hidden="true">↗</span>
+                <ArrowIcon />
               </a>
             </div>
           </div>
@@ -152,7 +153,11 @@ export default function Home() {
             </div>
             <span className="image-credit">Архитектурная визуализация</span>
           </div>
-          <div className="architecture-details"><p>Остеклённые балконы</p><p>Кремовые и графитовые фасады</p><a href="#contacts">Посмотреть дом ↗</a></div>
+          <div className="architecture-details">
+            <p>Остеклённые балконы</p>
+            <p>Кремовые и графитовые фасады</p>
+            <a href="#contacts">Посмотреть дом <ArrowIcon /></a>
+          </div>
         </section>
 
         <section className="life-section section" id="courtyard">
@@ -170,7 +175,7 @@ export default function Home() {
           </div>
           <LivingGallery />
           <div className="life-footnote">
-            <a href="#contacts">Посмотреть своими глазами ↗</a>
+            <a href="#contacts">Посмотреть своими глазами <ArrowIcon /></a>
           </div>
         </section>
 
@@ -266,7 +271,7 @@ export default function Home() {
                 target="_blank"
                 rel="noreferrer"
               >
-                Офис на карте ↗
+                Офис на карте <ArrowIcon />
               </a>
             </div>
           </div>
@@ -302,7 +307,7 @@ export default function Home() {
                 <br />
                 на просмотр
               </span>
-              <span aria-hidden="true">↗</span>
+              <ArrowIcon />
             </a>
           </div>
           <p className="contact-visual-label">Архитектурная визуализация</p>
@@ -336,7 +341,7 @@ export default function Home() {
           <a className="wordmark" href="#home">
             СИТИ ЦЕНТР
           </a>
-          <a href="#home">Наверх ↑</a>
+          <a href="#home">Наверх <ArrowIcon direction="up" /></a>
         </div>
         <div className="footer-bottom">
           <p>
@@ -352,7 +357,7 @@ export default function Home() {
         </div>
       </footer>
       <a className="mobile-cta" href="#apartments" hidden>
-        Выбрать планировку <span aria-hidden="true">↗</span>
+        Выбрать планировку <ArrowIcon />
       </a>
     </>
   );

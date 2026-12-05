@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { imagePath } from "../lib/images";
+import { ArrowIcon } from "./arrow-icon";
 
 const scenes = [
   {
@@ -71,8 +72,8 @@ export function LivingGallery() {
               {String(index + 1).padStart(2, "0")}
             </span>
             <span className="gallery-title">{scene.title}</span>
-            <span className="gallery-expand" aria-hidden="true">
-              ↗
+            <span className="gallery-expand">
+              <ArrowIcon />
             </span>
           </button>
         ))}

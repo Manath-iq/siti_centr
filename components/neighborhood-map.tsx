@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import neighborhood from "../data/neighborhood.json";
+import { ArrowIcon } from "./arrow-icon";
 
 export function NeighborhoodMap() {
   const [zoomed, setZoomed] = useState(false);
@@ -68,7 +69,7 @@ export function NeighborhoodMap() {
       </svg>
       <div className="map-compass" aria-hidden="true">
         <span>С</span>
-        <span>↑</span>
+        <ArrowIcon direction="up" />
         <span>Ю</span>
       </div>
       <button
@@ -85,7 +86,7 @@ export function NeighborhoodMap() {
           target="_blank"
           rel="noreferrer"
         >
-          Открыть маршрут ↗
+          Открыть маршрут <ArrowIcon />
         </a>
         <a href={neighborhood.sourceUrl} target="_blank" rel="noreferrer">
           © OpenStreetMap

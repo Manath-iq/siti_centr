@@ -167,9 +167,12 @@ p {
     background-color 0.2s,
     color 0.2s;
 }
-.button span {
+.arrow-icon {
+  vertical-align: -0.125em;
+  flex: none;
+}
+.button > .arrow-icon {
   font-size: 1.6rem;
-  line-height: 1;
 }
 .button-rust {
   background: var(--rust);
@@ -870,9 +873,8 @@ p {
     color 0.2s,
     background-color 0.2s;
 }
-.contact-circle > span:last-child {
+.contact-circle > .arrow-icon {
   font-size: 2.4rem;
-  line-height: 1;
 }
 .contact-offices {
   display: grid;
@@ -1359,8 +1361,9 @@ footer {
   align-items: center;
   font-size: 0.75rem;
 }
-.map-compass > span:nth-child(2) {
-  font-size: 3rem;
+.map-compass > .arrow-icon {
+  font-size: 2rem;
+  margin-block: 0.4rem;
 }
 .map-zoom {
   position: absolute;
@@ -1769,7 +1772,7 @@ footer {
     margin: 28px 0 0 auto;
     font-size: 0.75rem;
   }
-  .contact-circle > span:last-child {
+  .contact-circle > .arrow-icon {
     font-size: 1.8rem;
   }
   .contact-offices {
@@ -1816,6 +1819,9 @@ footer {
     color: white;
     font-size: 0.75rem;
     box-shadow: 0 3px 20px #0002;
+  }
+  .mobile-cta > .arrow-icon {
+    font-size: 1rem;
   }
 }
 @media (prefers-reduced-motion: reduce) {

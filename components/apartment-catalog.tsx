@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { apartments, type Apartment } from "../data/apartments";
+import { ArrowIcon } from "./arrow-icon";
 
 const filters = [
   { id: "all", label: "Все площади", min: 0, max: Infinity },
@@ -92,8 +93,8 @@ export function ApartmentCatalog() {
                 </span>
                 <span className="apartment-title">{apartment.title}</span>
               </div>
-              <span className="circle-arrow" aria-hidden="true">
-                ↗
+              <span className="circle-arrow">
+                <ArrowIcon />
               </span>
             </div>
           </button>
@@ -139,7 +140,7 @@ export function ApartmentCatalog() {
                 className="button button-dark"
                 href={`mailto:komfort-2025@mail.ru?subject=${encodeURIComponent(`Просмотр: ${selected.title}`)}&body=${encodeURIComponent(`Здравствуйте! Интересует ${selected.title}, площадь ${selected.area} м² (${selected.id}). Хочу уточнить наличие и записаться на просмотр.`)}`}
               >
-                Написать о квартире <span aria-hidden="true">↗</span>
+                Написать о квартире <ArrowIcon />
               </a>
               <a className="text-link" href="tel:+79178538707">
                 Позвонить в отдел продаж
