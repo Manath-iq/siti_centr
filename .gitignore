@@ -1,0 +1,19 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+.openchamber/
+research/
+assets/
+PROJECT.md
+next-env.d.ts
+
+# Local artwork from earlier design passes
+public/images/building-cutout-*.webp
+public/images/hero-desktop-*.webp
+public/images/courtyard.jpg
+public/images/facade-detail.jpg
+public/images/plan-studio-blueprint.webp
