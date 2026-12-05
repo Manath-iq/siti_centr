@@ -5,7 +5,7 @@ import { ArrowIcon } from "./arrow-icon";
 import { imagePath } from "../lib/images";
 
 const stops = ["Фасад", "Двор", "Холл"];
-const film = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media/arrival.mp4`;
+const mediaPath = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/media`;
 
 export function ArrivalHero() {
   const section = useRef<HTMLElement>(null);
@@ -15,6 +15,7 @@ export function ArrivalHero() {
     const hero = section.current!;
     const video = player.current!;
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
+    const portrait = matchMedia("(max-width: 760px) and (max-aspect-ratio: 8/9)");
     let frame = 0;
     let visible = true;
 
@@ -26,7 +27,8 @@ export function ArrivalHero() {
       hero.style.setProperty("--progress", String(progress));
       hero.style.setProperty("--intro", String(Math.max(0, 1 - progress * 4)));
       hero.dataset.stop = String(progress < 0.24 ? 0 : progress < 0.56 ? 1 : 2);
-      const time = progress * (video.duration - 1 / 30);
+      const lastFrame = Math.round(video.duration * 30) - 1;
+      const time = Math.round(progress * lastFrame) / 30;
       if (!video.seeking && Math.abs(video.currentTime - time) > 1 / 60) video.currentTime = time;
     }
 
@@ -45,7 +47,7 @@ export function ArrivalHero() {
     }
     function configure() {
       reset();
-      if (motion.matches) video.src = film;
+      if (motion.matches) video.src = `${mediaPath}/${portrait.matches ? "arrival-portrait" : "arrival"}.mp4`;
       else video.removeAttribute("src");
       video.load();
     }
@@ -59,6 +61,7 @@ export function ArrivalHero() {
     video.addEventListener("error", reset);
     video.addEventListener("seeked", schedule);
     motion.addEventListener("change", configure);
+    portrait.addEventListener("change", configure);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     document.addEventListener("visibilitychange", schedule);
@@ -70,6 +73,7 @@ export function ArrivalHero() {
       video.removeEventListener("error", reset);
       video.removeEventListener("seeked", schedule);
       motion.removeEventListener("change", configure);
+      portrait.removeEventListener("change", configure);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
       document.removeEventListener("visibilitychange", schedule);
