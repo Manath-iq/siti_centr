@@ -1,3 +1,4 @@
+import { ArrivalHero } from "../components/arrival-hero";
 import { ApartmentCatalog } from "../components/apartment-catalog";
 import { ArrowIcon } from "../components/arrow-icon";
 import { Navigation } from "../components/navigation";
@@ -15,40 +16,7 @@ export default function Home() {
       <SiteMotion />
       <Navigation />
       <main id="main" tabIndex={-1}>
-        <section className="poster-hero" id="home" aria-labelledby="hero-title">
-          <div className="hero-location">
-            <span>Нижнекамск, Татарстан</span>
-            <span>Готовое жильё</span>
-          </div>
-          <h1 id="hero-title" className="hero-brand">
-            СИТИ ЦЕНТР
-          </h1>
-          <div className="hero-story">
-            <p className="hero-thesis">
-              Жить.{" "}
-              <br />
-              По-своему.
-            </p>
-            <p className="hero-description">
-              Квартиры в готовом доме в Нижнекамске.
-            </p>
-            <a className="button button-rust" href="#apartments">
-              Выбрать планировку <ArrowIcon />
-            </a>
-          </div>
-          <figure className="hero-building">
-            <img
-              src={imagePath("hero-building-h03-1572.webp")}
-              srcSet={`${imagePath("hero-building-h03-800.webp")} 800w, ${imagePath("hero-building-h03-1572.webp")} 1572w`}
-              sizes="(max-width: 480px) calc(100vw - 40px), (max-width: 760px) 440px, 55vw"
-              alt="Архитектурная визуализация жилого комплекса «Сити Центр»"
-              width="1572"
-              height="1092"
-              fetchPriority="high"
-            />
-            <figcaption>Архитектурная визуализация</figcaption>
-          </figure>
-        </section>
+        <ArrivalHero />
 
         <section className="ready-band" id="about">
           <div className="ready-intro">

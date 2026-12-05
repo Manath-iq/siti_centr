@@ -38,22 +38,6 @@ export function SiteMotion() {
       lenis.on("scroll", ScrollTrigger.update);
       gsap.ticker.add(tick);
 
-      const intro = gsap.timeline({ defaults: { ease: "power3.out" } });
-      intro.from(".hero-brand", { y: 40, duration: 1.1 });
-      intro.from(".hero-building", { y: 65, duration: 1.35 }, 0.1);
-      intro.from(".hero-story", { y: 22, duration: 0.85 }, 0.2);
-
-      gsap.to(".hero-brand", {
-        yPercent: -18,
-        ease: "none",
-        scrollTrigger: {
-          trigger: ".poster-hero",
-          start: "top top",
-          end: "bottom top",
-          scrub: true,
-        },
-      });
-
       gsap.utils.toArray<HTMLElement>("[data-heading]").forEach((heading) => {
         gsap.from(heading, {
           y: 38,
