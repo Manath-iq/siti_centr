@@ -1,0 +1,53 @@
+.mortgage-section { padding: clamp(20px, 3vw, 48px); border-radius: var(--radius); background: #eee6d8; }
+.mortgage-heading { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
+.mortgage-heading h2 { font-size: clamp(1.7rem, 1rem + 2.5vw, 3.5rem); }
+.mortgage-heading p { max-width: 24ch; color: #62594f; font-size: .9rem; }
+.mortgage-layout { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.mortgage-controls { grid-column: 1; grid-row: 1; display: grid; gap: 16px; min-width: 0; }
+.mortgage-field { min-width: 0; }
+.mortgage-field label { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 4px; font-size: .82rem; font-weight: 600; }
+.mortgage-field label > span { color: #62594f; }
+.mortgage-input { display: flex; align-items: center; gap: 8px; padding: 8px 14px; background: var(--paper); border-radius: 12px; }
+.mortgage-input input { min-width: 0; width: 100%; padding: 0; border: 0; outline-offset: 3px; background: transparent; color: var(--ink); font: 600 1.25rem/1.5 var(--body); font-variant-numeric: tabular-nums; }
+.mortgage-input > span { font-size: .88rem; color: #62594f; }
+.mortgage-range { display: block; appearance: none; width: 100%; height: 26px; margin: 0; background: transparent; cursor: pointer; touch-action: pan-y; }
+.mortgage-range::-webkit-slider-runnable-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, var(--rust) var(--fill), #b8afa1 var(--fill)); }
+.mortgage-range::-moz-range-track { height: 3px; border-radius: 3px; background: linear-gradient(to right, var(--rust) var(--fill), #b8afa1 var(--fill)); }
+.mortgage-range::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; margin-top: -8.5px; border: 3px solid var(--paper); border-radius: 50%; background: var(--rust); box-shadow: 0 1px 4px #28282530; }
+.mortgage-range::-moz-range-thumb { box-sizing: border-box; width: 20px; height: 20px; border: 3px solid var(--paper); border-radius: 50%; background: var(--rust); box-shadow: 0 1px 4px #28282530; }
+.mortgage-field input:focus-visible { outline: 2px solid #3274b1; outline-offset: 3px; }
+.mortgage-error { display: block; color: #843021; font-size: .75rem; }
+.mortgage-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.mortgage-note { color: #62594f; font-size: .75rem; line-height: 1.5; }
+.mortgage-result { grid-column: 2; grid-row: 1; padding: 26px; border-radius: 22px; background: var(--ink); color: var(--paper); }
+.mortgage-payment > span { font-size: .85rem; color: #d7d2c8; }
+.mortgage-payment strong { display: block; margin-top: 6px; font-size: clamp(2rem, 1rem + 2.7vw, 4rem); line-height: 1.2; font-weight: 500; letter-spacing: -.05em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mortgage-payment small { font-size: .55em; letter-spacing: -.02em; }
+.mortgage-payment small span { font-size: .65em; color: #d7d2c8; }
+.mortgage-summary { display: grid; gap: 10px; margin: 22px 0; font-size: .8rem; }
+.mortgage-summary > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; }
+.mortgage-summary dt { color: #d7d2c8; }
+.mortgage-summary dd { margin: 0; font-variant-numeric: tabular-nums; }
+.mortgage-result .button { width: 100%; background: var(--paper); color: var(--ink); }
+.mortgage-mobile-details { display: none; }
+@media (max-width: 700px) {
+  .mortgage-section { padding: 20px 16px; }
+  .mortgage-heading { margin-bottom: 14px; }
+  .mortgage-heading p { display: none; }
+  .mortgage-layout { display: flex; flex-direction: column; align-items: stretch; gap: 16px; }
+  .mortgage-result { grid-column: 1; grid-row: 1; position: sticky; top: 8px; z-index: 2; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 14px 16px; border-radius: 16px; }
+  .mortgage-payment strong { font-size: clamp(1.8rem, 1rem + 4vw, 2.6rem); margin-top: 2px; }
+  .mortgage-payment small span { display: none; }
+  .mortgage-payment > span { font-size: .72rem; }
+  .mortgage-result .button { width: 44px; height: 44px; padding: 12px; font-size: 0; gap: 0; }
+  .mortgage-result .button svg { width: 20px; height: 20px; }
+  .mortgage-result .mortgage-summary { display: none; }
+  .mortgage-mobile-details { display: block; font-size: .8rem; }
+  .mortgage-mobile-details summary { padding: 8px 0; cursor: pointer; }
+  .mortgage-mobile-details .mortgage-summary { margin: 8px 0; }
+  .mortgage-mobile-details dt { color: #62594f; }
+  .mortgage-controls { grid-column: 1; grid-row: 2; gap: 8px; }
+  .mortgage-pair { gap: 12px; }
+  .mortgage-input { padding: 7px 12px; }
+  .mortgage-note { font-size: .7rem; }
+}

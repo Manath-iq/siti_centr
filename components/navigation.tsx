@@ -5,6 +5,7 @@ import { useRef, useState } from "react";
 const links = [
   ["О доме", "#about"],
   ["Планировки", "#apartments"],
+  ["Расчёт платежа", "#mortgage"],
   ["Двор", "#courtyard"],
   ["Контакты", "#contacts"],
 ];

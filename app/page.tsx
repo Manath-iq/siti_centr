@@ -5,6 +5,7 @@ import { Navigation } from "../components/navigation";
 import { SiteMotion } from "../components/site-motion";
 import { LivingGallery } from "../components/living-gallery";
 import { NeighborhoodMap } from "../components/neighborhood-map";
+import { MortgageCalculator } from "../components/mortgage-calculator";
 import { apartments } from "../data/apartments";
 import { imagePath } from "../lib/images";
 
@@ -126,6 +127,8 @@ export default function Home() {
           </div>
           <ApartmentCatalog />
         </section>
+
+        <MortgageCalculator />
 
         <section
           className="interiors-section"

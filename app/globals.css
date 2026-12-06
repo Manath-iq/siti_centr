@@ -1,4 +1,5 @@
 @import "lenis/dist/lenis.css";
+@import "./mortgage.css";
 
 :root {
   --paper: #faf9f6;

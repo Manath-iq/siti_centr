@@ -9,16 +9,20 @@ export function SiteMotion() {
   useEffect(() => {
     const hero = document.querySelector("#home");
     const catalog = document.querySelector("#apartments");
+    const mortgage = document.querySelector("#mortgage");
     const shortcut = document.querySelector<HTMLAnchorElement>(".mobile-cta");
     if (!hero || !catalog || !shortcut) return;
 
     const observer = new IntersectionObserver(() => {
       const catalogBounds = catalog.getBoundingClientRect();
       const catalogInView = catalogBounds.top < window.innerHeight && catalogBounds.bottom > 0;
-      shortcut.hidden = hero.getBoundingClientRect().bottom > 0 || catalogInView;
+      const mortgageBounds = mortgage?.getBoundingClientRect();
+      const mortgageInView = mortgageBounds && mortgageBounds.top < window.innerHeight && mortgageBounds.bottom > 0;
+      shortcut.hidden = hero.getBoundingClientRect().bottom > 0 || catalogInView || Boolean(mortgageInView);
     });
     observer.observe(hero);
     observer.observe(catalog);
+    if (mortgage) observer.observe(mortgage);
     return () => observer.disconnect();
   }, []);
 
