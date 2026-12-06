@@ -41,7 +41,6 @@ export function LivingGallery() {
             aria-pressed={active === index}
             aria-label={`Показать: ${scene.title}`}
             onClick={() => setActive(index)}
-            onFocus={() => setActive(index)}
             onPointerEnter={(event) => {
               if (
                 event.pointerType === "mouse" &&

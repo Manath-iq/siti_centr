@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import gsap from "gsap";
 import { apartments, type Apartment } from "../data/apartments";
 import { ArrowIcon } from "./arrow-icon";
 
@@ -16,6 +17,23 @@ export function ApartmentCatalog() {
   const [filterId, setFilterId] = useState("all");
   const [selected, setSelected] = useState<Apartment | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
+  const grid = useRef<HTMLDivElement>(null);
+  const opener = useRef<HTMLButtonElement>(null);
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add("(prefers-reduced-motion: no-preference)", () => {
+      gsap.from(grid.current!.children, {
+        y: 12,
+        opacity: 0.65,
+        duration: 0.24,
+        stagger: { amount: 0.16 },
+        ease: "power2.out",
+        clearProps: "transform,opacity",
+      });
+    });
+    return () => media.revert();
+  }, [filterId]);
 
   useEffect(() => {
     const sync = () => {
@@ -38,7 +56,8 @@ export function ApartmentCatalog() {
     window.history.pushState(null, "", url);
   }
 
-  function showApartment(apartment: Apartment) {
+  function showApartment(apartment: Apartment, button: HTMLButtonElement) {
+    opener.current = button;
     flushSync(() => setSelected(apartment));
     dialog.current?.showModal();
   }
@@ -66,12 +85,12 @@ export function ApartmentCatalog() {
           Вариантов: {visible.length}
         </span>
       </div>
-      <div className="apartment-grid">
+      <div className="apartment-grid" ref={grid}>
         {visible.map((apartment) => (
           <button
             className="apartment-card"
             key={apartment.id}
-            onClick={() => showApartment(apartment)}
+            onClick={(event) => showApartment(apartment, event.currentTarget)}
             aria-label={`Подробнее: ${apartment.title}`}
           >
             <div className="card-top">
@@ -104,6 +123,7 @@ export function ApartmentCatalog() {
         className="apartment-dialog"
         aria-labelledby="apartment-dialog-title"
         data-lenis-prevent
+        onClose={() => opener.current?.focus({ preventScroll: true })}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
         }}

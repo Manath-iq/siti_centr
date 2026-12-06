@@ -1,0 +1,74 @@
+/* One quiet motion language: quick controls, slower editorial entrances. */
+.manifesto-photo, .architecture-frame { overflow: hidden; }
+.gallery-panel:focus-visible { outline-offset: -4px; }
+html:has(.apartment-dialog[open]) { overflow: hidden; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .button, .contact-circle, .filters button, .menu-button, .circle-arrow,
+  .overview-intro a, .map-actions button, .dialog-close {
+    transition: background-color 180ms ease-out, color 180ms ease-out, scale 180ms ease-out;
+  }
+  .button:active, .contact-circle:active, .filters button:active,
+  .menu-button:active, .map-actions button:active, .dialog-close:active { scale: .97; }
+  .button .arrow-icon, .text-link .arrow-icon, .circle-arrow .arrow-icon,
+  .contact-circle .arrow-icon, .fact-plans > .arrow-icon { transition: translate 200ms ease-out; }
+  .apartment-card img { transition: scale 240ms ease-out; }
+  .gallery-panel[aria-pressed="true"] img { animation: gallery-settle 260ms ease-out both; }
+  @media (min-width: 701px) {
+    /* Three panels share one row; the short size transition preserves
+       their relationship when the selected photograph expands. */
+    .living-gallery { transition: grid-template-columns 280ms ease-out; }
+  }
+  .mobile-nav:not([hidden]) { animation: menu-arrive 200ms ease-out both; transform-origin: top right; }
+  .mobile-cta:not([hidden]) { animation: menu-arrive 200ms ease-out both; }
+
+  /* Browsers without discrete transitions simply open and close normally. */
+  .apartment-dialog {
+    opacity: 0;
+    transform: translateY(12px) scale(.985);
+    transition: opacity 200ms ease-out, transform 200ms ease-out,
+      display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  .apartment-dialog[open] { opacity: 1; transform: none; }
+  .apartment-dialog::backdrop {
+    opacity: 0;
+    transition: opacity 200ms ease-out, display 200ms allow-discrete, overlay 200ms allow-discrete;
+  }
+  .apartment-dialog[open]::backdrop { opacity: 1; }
+  @starting-style {
+    .apartment-dialog[open] { opacity: 0; transform: translateY(12px) scale(.985); }
+    .apartment-dialog[open]::backdrop { opacity: 0; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .button:hover .arrow-icon, .text-link:hover .arrow-icon,
+    .contact-circle:hover .arrow-icon, .fact-plans:hover > .arrow-icon,
+    .apartment-card:hover .circle-arrow .arrow-icon { translate: 2px -2px; }
+    .apartment-card:hover img { scale: 1.035; }
+  }
+
+  /* Native scroll timelines do no work when scrolling is idle. Unsupported
+     browsers keep the original static photography, with no JS polyfill. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 701px) {
+      .manifesto-photo img, .architecture-frame > picture > img, .interior-scene img {
+        animation: editorial-depth linear both;
+        animation-timeline: view();
+        animation-range: entry 0% exit 100%;
+      }
+    }
+  }
+}
+
+@keyframes editorial-depth {
+  from { transform: translateY(-3%) scale(1.08); }
+  to { transform: translateY(3%) scale(1.08); }
+}
+@keyframes gallery-settle {
+  from { opacity: .8; transform: scale(1.025); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes menu-arrive {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}

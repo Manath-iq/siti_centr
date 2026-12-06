@@ -1,5 +1,6 @@
 @import "lenis/dist/lenis.css";
 @import "./mortgage.css";
+@import "./motion.css";
 
 :root {
   --paper: #faf9f6;
@@ -35,6 +36,7 @@ section { scroll-margin-top: 16px; }
 .wordmark span { display: none; }
 .desktop-nav { gap: 4px; background: #efede9; padding: 4px; border-radius: 99px; }
 .desktop-nav a,.header-phone,.menu-button { font-size: .84rem; font-weight: 600; padding: 10px 17px; border-radius: 99px; }
+.site-header .wordmark,.desktop-nav a,.header-phone { white-space: nowrap; }
 .desktop-nav a:hover { background: white; text-decoration: none; }
 .header-phone,.menu-button { background: var(--ink); color: white; }
 .menu-button,.mobile-nav,.mobile-cta { display: none; }
@@ -105,7 +107,7 @@ dialog::backdrop { background: #19151bd9; }
   .life-heading { grid-template-columns: 1fr; gap: 18px; }
   .life-heading figure { border-radius: 16px; }
 }
-.living-gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-top: 32px; transition: grid-template-columns .4s ease; }
+.living-gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12px; margin-top: 32px; }
 .living-gallery[data-active="1"] { grid-template-columns: 1fr 2fr 1fr; }
 .living-gallery[data-active="2"] { grid-template-columns: 1fr 1fr 2fr; }
 .gallery-panel { position: relative; overflow: hidden; padding: 0; border-radius: 24px; background: #ddd; }
@@ -167,12 +169,14 @@ footer { padding: clamp(22px, 3vw, 36px) var(--pad); }
   .desktop-nav a { padding: 8px 10px; }
   .apartment-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
-@media(max-width: 700px) {
-  main,footer,.site-header { width: calc(100% - 20px); }
-  .site-header { padding: 12px 7px; }
+@media(max-width: 1000px) {
   .desktop-nav,.header-phone { display: none; }
   .menu-button { display: block; }
   .mobile-nav { display: grid; gap: 12px; position: absolute; inset: 100% 0 auto; border-radius: 20px; background: white; padding: 20px; box-shadow: 0 12px 30px #2828251a; }
+}
+@media(max-width: 700px) {
+  main,footer,.site-header { width: calc(100% - 20px); }
+  .site-header { padding: 12px 7px; }
   .manifesto,.contact-offices,.dialog-inner { grid-template-columns: 1fr; }
   .house-overview {
     grid-template-columns: repeat(2, minmax(0,1fr));
