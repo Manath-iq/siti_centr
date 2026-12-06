@@ -96,7 +96,6 @@ export function ArrivalHero() {
               {stops.map((stop) => <span key={stop}>{stop}</span>)}
             </div>
           </div>
-          <small>Архитектурная визуализация</small>
         </div>
       </div>
     </section>

@@ -47,52 +47,6 @@ export function SiteMotion() {
         });
       });
 
-      const desktop = gsap.matchMedia();
-      desktop.add("(min-width: 900px)", () => {
-        gsap.fromTo(
-          ".architecture-frame",
-          { clipPath: "inset(5% 9% 5% 9%)" },
-          {
-            clipPath: "inset(0% 0% 0% 0%)",
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".architecture-stage",
-              start: "top 85%",
-              end: "top 10%",
-              scrub: 0.6,
-            },
-          },
-        );
-        gsap.fromTo(
-          ".architecture-frame img",
-          { scale: 1.13 },
-          {
-            scale: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".architecture-stage",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
-        gsap.fromTo(
-          ".interior-scene > img",
-          { yPercent: -5 },
-          {
-            yPercent: 5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: ".interior-scene",
-              start: "top bottom",
-              end: "bottom top",
-              scrub: true,
-            },
-          },
-        );
-      });
-
       const refresh = () => {
         if (!disposed) ScrollTrigger.refresh();
       };
@@ -100,7 +54,6 @@ export function SiteMotion() {
       window.addEventListener("load", refresh);
       return () => {
         window.removeEventListener("load", refresh);
-        desktop.revert();
         gsap.ticker.remove(tick);
         lenis.destroy();
       };

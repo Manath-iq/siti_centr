@@ -67,7 +67,7 @@ export function ApartmentCatalog() {
         </span>
       </div>
       <div className="apartment-grid">
-        {visible.map((apartment, index) => (
+        {visible.map((apartment) => (
           <button
             className="apartment-card"
             key={apartment.id}
@@ -76,7 +76,6 @@ export function ApartmentCatalog() {
           >
             <div className="card-top">
               <span>{apartment.note}</span>
-              <span>{String(index + 1).padStart(2, "0")}</span>
             </div>
             <img
               src={apartment.image}
@@ -100,10 +99,6 @@ export function ApartmentCatalog() {
           </button>
         ))}
       </div>
-      <p className="catalog-disclaimer">
-        Схемы с действующего сайта. Наличие, стоимость и обозначения
-        комнат уточняются в отделе продаж.
-      </p>
       <dialog
         ref={dialog}
         className="apartment-dialog"
@@ -127,14 +122,9 @@ export function ApartmentCatalog() {
               height="759"
             />
             <div className="dialog-copy">
-              <p className="eyebrow">ВАШЕ ПРОСТРАНСТВО</p>
               <h2 id="apartment-dialog-title">{selected.title}</h2>
               <p>
                 {selected.area} м² · {selected.note}
-              </p>
-              <p className="muted">
-                Уточните наличие и актуальную стоимость. Назовите менеджеру
-                выбранную планировку.
               </p>
               <a
                 className="button button-dark"

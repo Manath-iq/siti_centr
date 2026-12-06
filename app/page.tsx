@@ -5,6 +5,7 @@ import { Navigation } from "../components/navigation";
 import { SiteMotion } from "../components/site-motion";
 import { LivingGallery } from "../components/living-gallery";
 import { NeighborhoodMap } from "../components/neighborhood-map";
+import { apartments } from "../data/apartments";
 import { imagePath } from "../lib/images";
 
 export default function Home() {
@@ -18,74 +19,57 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <ArrivalHero />
 
-        <section className="ready-band" id="about">
-          <div className="ready-intro">
-            <h2>
-              ДОМ ГОТОВ.
-              <br />
-              <span className="ready-serif">Выбирайте свой.</span>
-            </h2>
-            <p>
-              Не только на картинке —
-              <br />
-              приезжайте посмотреть вживую.
-            </p>
+        <section className="house-overview" id="about" aria-labelledby="about-title">
+          <div className="overview-intro">
+            <p>Нижнекамск · О доме</p>
+            <h2 id="about-title">«Сити Центр» — готовый дом со своим двором и остеклёнными балконами.</h2>
+            <nav aria-label="Подробнее о жилом комплексе">
+              <a href="#courtyard">Двор и подъезд <ArrowIcon /></a>
+              <a href="#apartments">Планировки <ArrowIcon /></a>
+            </nav>
           </div>
-          <div className="ready-facts">
-            <div>
-              <strong>9</strong>
-              <span>этажей</span>
-            </div>
-            <div>
-              <strong>3</strong>
-              <span>подъезда</span>
-            </div>
-            <div>
-              <strong>15</strong>
-              <span>
-                планировочных
-                <br />
-                решений
-              </span>
-            </div>
+          <div className="house-fact fact-floors">
+            <img src={imagePath("facade-up-800.webp")} alt="" loading="lazy" />
+            <p><strong>9</strong> этажей</p>
           </div>
+          <div className="house-fact fact-area">
+            <img src={imagePath("studio-model-800.webp")} alt="" loading="lazy" />
+            <p><span>Площадь квартир</span><strong><small>от </small>{Math.min(...apartments.map(item => item.minArea)).toLocaleString("ru-RU")}<small> м²</small></strong></p>
+          </div>
+          <div className="house-fact fact-entries">
+            <img src={imagePath("entry-keys-800.webp")} alt="" loading="lazy" />
+            <p><strong>3</strong> подъезда</p>
+          </div>
+          <a className="house-fact fact-plans" href="#apartments">
+            <img src={imagePath("plan-studio-blueprint-dark.webp")} alt="" loading="lazy" />
+            <p><strong>{apartments.length}</strong> планировок</p>
+            <ArrowIcon />
+          </a>
         </section>
 
         <section className="manifesto section">
           <div className="manifesto-copy">
-            <h2 data-heading>
-              <span className="manifesto-lead">СВОЙ ДОМ —</span>
-              <span className="serif-line">
-                это только
-                <br />
-                начало.
-              </span>
-            </h2>
+            <h2 data-heading>Студии</h2>
             <div className="manifesto-bottom">
-              <p>
-                Выберите планировку. Представьте свой интерьер. И приезжайте
-                знакомиться с домом.
-              </p>
               <a
-                className="circle-link"
+                className="text-link"
                 href="#apartments"
                 aria-label="Выбрать планировку"
               >
-                <ArrowIcon />
+                Выбрать планировку <ArrowIcon />
               </a>
             </div>
           </div>
           <figure className="manifesto-photo">
             <img
-              src={imagePath("studio-concept-1448.webp")}
-              srcSet={`${imagePath("studio-concept-640.webp")} 640w, ${imagePath("studio-concept-1448.webp")} 1448w`}
-              sizes="(max-width: 760px) 80vw, 37vw"
+              src={imagePath("editorial-studio-1440.webp")}
+              srcSet={`${imagePath("editorial-studio-640.webp")} 640w, ${imagePath("editorial-studio-1440.webp")} 1440w`}
+              sizes="(max-width: 760px) 100vw, 52vw"
               alt="Идея уютного интерьера студии"
               width="1448"
               height="1086"
               loading="lazy"
             />
-            <figcaption>Вариант оформления интерьера</figcaption>
           </figure>
         </section>
 
@@ -94,12 +78,12 @@ export default function Home() {
             <picture>
               <source
                 media="(max-width: 760px)"
-                srcSet={`${imagePath("architecture-day-mobile-600.webp")} 600w, ${imagePath("architecture-day-mobile-1122.webp")} 1122w`}
+                srcSet={`${imagePath("editorial-facade-640.webp")} 640w, ${imagePath("editorial-facade-1440.webp")} 1440w`}
                 sizes="100vw"
               />
               <img
-                src={imagePath("architecture-day-1672.webp")}
-                srcSet={`${imagePath("architecture-day-1000.webp")} 1000w, ${imagePath("architecture-day-1672.webp")} 1672w`}
+                src={imagePath("editorial-facade-1440.webp")}
+                srcSet={`${imagePath("editorial-facade-640.webp")} 640w, ${imagePath("editorial-facade-1440.webp")} 1440w`}
                 sizes="100vw"
                 alt="Фасад Сити Центра: кремовые плоскости, графитовые детали и остеклённые балконы"
                 width="1672"
@@ -108,18 +92,8 @@ export default function Home() {
               />
             </picture>
             <div className="architecture-caption">
-              <h2>
-                С ХАРАКТЕРОМ.
-                <br />
-                <span>Как и вы.</span>
-              </h2>
-              <p>
-                Светлые фасады. Графитовые линии.
-                <br />
-                Дом, который легко узнать.
-              </p>
+              <h2>Архитектура дома</h2>
             </div>
-            <span className="image-credit">Архитектурная визуализация</span>
           </div>
           <div className="architecture-details">
             <p>Остеклённые балконы</p>
@@ -130,49 +104,24 @@ export default function Home() {
 
         <section className="life-section section" id="courtyard">
           <div className="life-heading">
-            <h2 data-heading>
-              Дома — больше,
-              <br />
-              чем квартира.
-            </h2>
-            <p>
-              Рассмотрите ближе.
-              <br />
-              Выберите кадр.
-            </p>
+            <div>
+              <h2 data-heading>Двор и подъезд</h2>
+              <p>Детская и спортивная площадки рядом с домом.</p>
+            </div>
+            <figure>
+              <img src={imagePath("yard-model-1280.webp")}
+                srcSet={`${imagePath("yard-model-640.webp")} 640w, ${imagePath("yard-model-1280.webp")} 1280w`}
+                sizes="(max-width: 700px) 92vw, 53vw" width="1536" height="1024"
+                alt="Объёмная иллюстрация игровой площадки с горкой и лестницей" loading="lazy" />
+            </figure>
           </div>
           <LivingGallery />
-          <div className="life-footnote">
-            <a href="#contacts">Посмотреть своими глазами <ArrowIcon /></a>
-          </div>
         </section>
 
         <section className="catalog section" id="apartments">
           <div className="catalog-heading">
             <div>
-              <h2 className="display-title" data-heading>
-                ВЫБИРАЙТЕ
-                <br />
-                <span className="catalog-serif">по себе.</span>
-              </h2>
-            </div>
-            <div
-              className="plan-showcase"
-              aria-label="Пример планировки студии"
-            >
-              <img
-                src={imagePath("plan-studio-blueprint-dark.webp")}
-                alt="Схема студии 24,9 м² из каталога ЖК"
-                width="880"
-                height="600"
-                loading="lazy"
-              />
-              <div>
-                <strong>
-                  24,9 <small>м²</small>
-                </strong>
-                <span>Одна из планировок студии</span>
-              </div>
+              <h2 data-heading>Планировки квартир</h2>
             </div>
           </div>
           <ApartmentCatalog />
@@ -183,56 +132,25 @@ export default function Home() {
           aria-labelledby="interiors-title"
         >
           <div className="interiors-intro">
-            <h2 id="interiors-title" data-heading>
-              Всё остальное —<br />
-              по вашему вкусу.
-            </h2>
-            <p>
-              Планировка — начало.
-              <br />
-              Характер дому придаёте вы.
-            </p>
+            <h2 id="interiors-title" data-heading>Идеи для интерьера</h2>
           </div>
           <div className="interior-scene">
             <img
-              src={imagePath("family-concept-1448.webp")}
-              srcSet={`${imagePath("family-concept-640.webp")} 640w, ${imagePath("family-concept-1448.webp")} 1448w`}
+              src={imagePath("woven-living-1600.webp")}
+              srcSet={`${imagePath("woven-living-640.webp")} 640w, ${imagePath("woven-living-1600.webp")} 1600w`}
               sizes="100vw"
-              alt="Концепция семейной гостиной со светлым деревом и натуральным текстилем"
+              alt="Интерьерная концепция с оливковым диваном и терракотовым настенным панно"
               width="1448"
               height="1086"
               loading="lazy"
             />
-            <div className="interior-scene-copy">
-              <p>
-                Как хорошо,
-                <br />
-                что вы дома.
-              </p>
-              <span className="concept-label">
-                Вариант оформления интерьера
-              </span>
-            </div>
           </div>
-          <p className="interior-disclaimer">
-            Интерьеры созданы нейросетью для иллюстрации идей оформления. Они не
-            показывают конкретные квартиры, фактический вид из окон или отделку
-            от застройщика.
-          </p>
         </section>
 
-        <section className="location-section section">
+        <section className="location-section section" id="location">
           <div className="location-heading">
-            <h2 className="display-title" data-heading>
-              В ЦЕНТРЕ
-              <br />
-              <span className="location-serif">вашей жизни.</span>
-            </h2>
+            <h2 data-heading>Расположение</h2>
             <div>
-              <p>
-                Проверьте свой будущий маршрут и приезжайте знакомиться с домом.
-                Отдел продаж поможет выбрать удобное время.
-              </p>
               <a
                 className="text-link"
                 href="https://yandex.ru/maps/?text=Нижнекамск%20Студенческая%2022"
@@ -246,7 +164,7 @@ export default function Home() {
           <NeighborhoodMap />
           <div className="address-rail">
             <span>Офис продаж</span>
-            <strong>СТУДЕНЧЕСКАЯ, 22</strong>
+            <strong>Студенческая, 22</strong>
             <span>Подъезд 1 · этаж 1 · кв. 1</span>
           </div>
         </section>
@@ -254,8 +172,8 @@ export default function Home() {
         <section className="contact-section contact-evening" id="contacts">
           <div className="contact-backdrop" aria-hidden="true">
             <img
-              src={imagePath("architecture-evening-1672.webp")}
-              srcSet={`${imagePath("architecture-evening-1000.webp")} 1000w, ${imagePath("architecture-evening-1672.webp")} 1672w`}
+              src={imagePath("dusk-reflection-1440.webp")}
+              srcSet={`${imagePath("dusk-reflection-640.webp")} 640w, ${imagePath("dusk-reflection-1440.webp")} 1440w`}
               sizes="100vw"
               alt=""
               width="1672"
@@ -264,24 +182,16 @@ export default function Home() {
             />
           </div>
           <div className="contact-heading">
-            <h2 data-heading>
-              ВСТРЕТИМСЯ
-              <br />
-              <span>ДОМА?</span>
-            </h2>
+            <h2 data-heading>Отдел продаж</h2>
             <a className="contact-circle" href="tel:+79178538707">
               <span>
-                Записаться
-                <br />
-                на просмотр
+                Записаться на просмотр
               </span>
               <ArrowIcon />
             </a>
           </div>
-          <p className="contact-visual-label">Архитектурная визуализация</p>
           <div className="contact-offices">
             <div>
-              <span>Отдел продаж</span>
               <a className="large-phone" href="tel:+79178538707">
                 +7 917 853 87 07
               </a>
@@ -309,19 +219,10 @@ export default function Home() {
           <a className="wordmark" href="#home">
             СИТИ ЦЕНТР
           </a>
-          <a href="#home">Наверх <ArrowIcon direction="up" /></a>
-        </div>
-        <div className="footer-bottom">
-          <p>
-            Дизайн-концепция. Не является публичной офертой.
-            <br />
-            Наличие и условия покупки уточняйте в отделе продаж.
-            <br />
-            Характеристики — по данным действующего сайта ЖК.
-          </p>
-          <a href="https://xn--e1abgaivvdkd5b.xn--p1ai/privacy-policy">
+          <a className="footer-policy" href="https://xn--e1abgaivvdkd5b.xn--p1ai/privacy-policy">
             Политика обработки данных
           </a>
+          <a href="#home">Наверх <ArrowIcon direction="up" /></a>
         </div>
       </footer>
       <a className="mobile-cta" href="#apartments" hidden>

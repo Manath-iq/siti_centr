@@ -7,30 +7,21 @@ import { ArrowIcon } from "./arrow-icon";
 const scenes = [
   {
     title: "Двор",
-    image: imagePath("courtyard-retouched-1254.webp"),
-    srcSet: `${imagePath("courtyard-retouched-640.webp")} 640w, ${imagePath("courtyard-retouched-1254.webp")} 1254w`,
+    image: imagePath("editorial-courtyard-1440.webp"),
+    srcSet: `${imagePath("editorial-courtyard-640.webp")} 640w, ${imagePath("editorial-courtyard-1440.webp")} 1440w`,
     alt: "Игровая площадка во дворе Сити Центра",
-    description:
-      "Место для маленьких открытий. Детская и спортивная площадки — рядом с домом.",
-    note: "Фото двора с нейросетевой обработкой.",
   },
   {
     title: "Подъезд",
-    image: imagePath("lobby-792.webp"),
-    srcSet: `${imagePath("lobby-480.webp")} 480w, ${imagePath("lobby-792.webp")} 792w`,
+    image: imagePath("editorial-lobby-1440.webp"),
+    srcSet: `${imagePath("editorial-lobby-640.webp")} 640w, ${imagePath("editorial-lobby-1440.webp")} 1440w`,
     alt: "Лестница и отделка входной группы",
-    description:
-      "Возвращаться приятно. Спокойная отделка и простые, понятные детали входной группы.",
-    note: "Фрагмент входной группы. Фото с нейросетевой обработкой.",
   },
   {
     title: "Архитектура",
     image: imagePath("hero-mobile-1122.webp"),
     srcSet: `${imagePath("hero-mobile-600.webp")} 600w, ${imagePath("hero-mobile-1122.webp")} 1122w`,
     alt: "Характерный кремово-графитовый торец жилого комплекса",
-    description:
-      "Дом со своим характером. Кремовые и графитовые плоскости, выразительный рисунок фасада.",
-    note: "Обработка фотографии реального здания.",
   },
 ];
 
@@ -77,10 +68,6 @@ export function LivingGallery() {
             </span>
           </button>
         ))}
-      </div>
-      <div className="gallery-summary" aria-live="polite" aria-atomic="true">
-        <p>{scenes[active].description}</p>
-        <span>{scenes[active].note}</span>
       </div>
     </div>
   );
