@@ -81,6 +81,8 @@ dialog::backdrop { background: #19151bd9; }
 .manifesto { display: grid; grid-template-columns: 44% 56%; background: #eee6d8; }
 .manifesto-copy { display: flex; flex-direction: column; justify-content: space-between; padding: var(--pad); gap: 40px; }
 .manifesto-bottom { display: flex; align-items: end; gap: 18px; justify-content: space-between; }
+.studio-description { display: grid; gap: 16px; max-width: 42ch; }
+.section-lead { font-size: clamp(1.15rem, 1.65vw, 1.65rem); line-height: 1.4; font-weight: 500; letter-spacing: -.025em; }
 .circle-link,.circle-arrow { display: grid; place-items: center; border-radius: 50%; width: 44px; height: 44px; flex: none; background: white; }
 .manifesto-photo,.architecture-frame,.interior-scene { position: relative; }
 .manifesto-photo img { width: 100%; height: 100%; min-height: 360px; max-height: 580px; }
@@ -98,7 +100,7 @@ dialog::backdrop { background: #19151bd9; }
   align-items: center;
   gap: clamp(20px, 4vw, 70px);
 }
-.life-heading p { margin-top: 18px; max-width: 28ch; }
+.life-heading p { margin-top: 18px; max-width: 42ch; }
 .life-heading figure { position: relative; overflow: hidden; border-radius: 24px; }
 .life-heading img { width: 100%; height: auto; }
 .fact-area img { object-position: center; }
@@ -122,6 +124,7 @@ dialog::backdrop { background: #19151bd9; }
 .filters button[aria-pressed=true] { background: var(--ink); color: white; }
 .catalog-count,.card-top { font-size: .82rem; }
 .apartment-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.catalog-more { display: flex; justify-content: center; margin-top: 24px; }
 .apartment-card { display: flex; flex-direction: column; text-align: left; background: white; padding: clamp(16px,2vw,32px); border-radius: 24px; }
 .card-top,.card-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .apartment-card img { width: 100%; height: clamp(150px,18vw,300px); object-fit: contain; margin: 14px 0; }
@@ -139,6 +142,12 @@ dialog::backdrop { background: #19151bd9; }
 .dialog-copy h2 { font-size: 2rem; }
 .interiors-section { background: #eee9df; }
 .interiors-intro,.location-heading { align-items: end; margin-bottom: 28px; }
+.interiors-intro h2 { flex: 1; }
+.interiors-intro > p { flex: 0 1 40ch; }
+.interior-notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; margin-top: 28px; }
+.interior-notes h3 { margin: 0 0 8px; font-size: 1.1rem; font-weight: 600; }
+.interior-notes p { max-width: 38ch; }
+.interior-disclaimer { margin-top: 24px; font-size: .8rem; color: #605e57; }
 .interior-scene,.neighborhood-map { overflow: hidden; border-radius: 24px; }
 .interior-scene img { width: 100%; height: clamp(360px,42vw,720px); }
 .address-rail { margin-top: 22px; }
@@ -157,10 +166,9 @@ dialog::backdrop { background: #19151bd9; }
 footer { padding: clamp(22px, 3vw, 36px) var(--pad); }
 .footer-policy { color: #605e57; font-size: .85rem; }
 .neighborhood-map { margin-top: 20px; background: #f4f0e9; }
-.map-viewport { aspect-ratio: 1672 / 941; overflow: auto; }
-.map-viewport img { display: block; width: 100%; height: auto; max-width: none; }
-.map-viewport[data-zoomed="true"] { min-height: min(52svh, 460px); }
-.map-viewport[data-zoomed="true"] img { width: max(160%, 1450px); }
+.map-viewport { height: min(52svh, 480px); overflow: auto; }
+.map-viewport img { display: block; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.map-viewport[data-zoomed="true"] img { width: max(160%, 1450px); height: auto; }
 .map-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 10px 15px; }
 .map-actions button,.map-actions a { padding: 8px 12px; font-size: .85rem; }
 .map-actions button { background: white; border-radius: 30px; }
@@ -191,6 +199,9 @@ footer { padding: clamp(22px, 3vw, 36px) var(--pad); }
   .manifesto-photo img { min-height: 0; height: 280px; }
   .architecture-caption { bottom: 14px; left: 14px; padding: 14px 17px; }
   .architecture-details,.interiors-intro,.location-heading,.address-rail { align-items: start; flex-direction: column; gap: 12px; }
+  .interiors-intro > p { flex: auto; }
+  .interior-notes { grid-template-columns: 1fr; gap: 20px; }
+  .map-viewport { height: min(38svh, 300px); }
   .living-gallery,.living-gallery[data-active] { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
   .gallery-panel { border-radius: 14px; }
   .gallery-panel[aria-pressed=true] { grid-column: 1/-1; grid-row: 1; }

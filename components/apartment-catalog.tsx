@@ -15,6 +15,7 @@ const filters = [
 
 export function ApartmentCatalog() {
   const [filterId, setFilterId] = useState("all");
+  const [expanded, setExpanded] = useState(false);
   const [selected, setSelected] = useState<Apartment | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const grid = useRef<HTMLDivElement>(null);
@@ -41,6 +42,7 @@ export function ApartmentCatalog() {
       setFilterId(
         filters.some((filter) => filter.id === value) ? value! : "all",
       );
+      setExpanded(false);
     };
     sync();
     window.addEventListener("popstate", sync);
@@ -50,6 +52,7 @@ export function ApartmentCatalog() {
   function chooseFilter(id: string) {
     if (id === filterId) return;
     setFilterId(id);
+    setExpanded(false);
     const url = new URL(window.location.href);
     if (id === "all") url.searchParams.delete("area");
     else url.searchParams.set("area", id);
@@ -66,6 +69,7 @@ export function ApartmentCatalog() {
   const visible = apartments.filter(
     (item) => item.minArea >= filter.min && item.minArea < filter.max,
   );
+  const displayed = expanded ? visible : visible.slice(0, 3);
 
   return (
     <>
@@ -82,11 +86,11 @@ export function ApartmentCatalog() {
           ))}
         </div>
         <span className="catalog-count" aria-live="polite">
-          Вариантов: {visible.length}
+          Показано {displayed.length} из {visible.length}
         </span>
       </div>
-      <div className="apartment-grid" ref={grid}>
-        {visible.map((apartment) => (
+      <div className="apartment-grid" id="apartment-grid" ref={grid}>
+        {displayed.map((apartment) => (
           <button
             className="apartment-card"
             key={apartment.id}
@@ -118,6 +122,26 @@ export function ApartmentCatalog() {
           </button>
         ))}
       </div>
+      {visible.length > 3 && (
+        <div className="catalog-more">
+          <button
+            type="button"
+            className="button"
+            aria-expanded={expanded}
+            aria-controls="apartment-grid"
+            onClick={() => {
+              const wasExpanded = expanded;
+              flushSync(() => setExpanded(!expanded));
+              if (wasExpanded) {
+                grid.current?.scrollIntoView({ block: "start", behavior: "instant" });
+              }
+            }}
+          >
+            {expanded ? "Скрыть" : "Показать все планировки"}
+            <ArrowIcon direction={expanded ? "up" : "down"} />
+          </button>
+        </div>
+      )}
       <dialog
         ref={dialog}
         className="apartment-dialog"
