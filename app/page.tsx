@@ -178,7 +178,27 @@ export default function Home() {
               </a>
             </div>
           </div>
-          <NeighborhoodMap />
+          <div className="location-layout">
+            <div className="location-copy">
+              <p className="section-lead">Для обычных дел и свободного времени.</p>
+              <p>Покупки, занятия спортом или прогулка в парке — вокруг «Сити Центра» есть места для разных планов на день.</p>
+              <dl className="location-places">
+                <div>
+                  <dt>За покупками</dt>
+                  <dd>Торговый центр «Сити Центр»</dd>
+                </div>
+                <div>
+                  <dt>Для детей</dt>
+                  <dd>Школа № 23 и детский сад «Эллюки»</dd>
+                </div>
+                <div>
+                  <dt>Для прогулок и спорта</dt>
+                  <dd>Парк Габдуллы Тукая и стадион «Нефтехимик»</dd>
+                </div>
+              </dl>
+            </div>
+            <NeighborhoodMap />
+          </div>
           <div className="address-rail">
             <span>Офис продаж</span>
             <strong>Студенческая, 22</strong>
