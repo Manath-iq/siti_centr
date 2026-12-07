@@ -51,6 +51,11 @@ export default function Home() {
         <section className="manifesto section">
           <div className="manifesto-copy">
             <h2 data-heading>Студии</h2>
+            <div className="studio-description">
+              <p className="section-lead">Своё пространство для повседневной жизни.</p>
+              <p>Утренний кофе на кухне, рабочее место у окна и уютная зона отдыха — даже небольшую квартиру можно устроить под свой ритм.</p>
+              <p>Сравните площади и расположение комнат на планах, чтобы выбрать основу для будущего интерьера.</p>
+            </div>
             <div className="manifesto-bottom">
               <a
                 className="text-link"
@@ -107,7 +112,9 @@ export default function Home() {
           <div className="life-heading">
             <div>
               <h2 data-heading>Двор и подъезд</h2>
-              <p>Детская и спортивная площадки рядом с домом.</p>
+              <p className="section-lead">Выйти на прогулку — просто выйти из дома.</p>
+              <p>На детской площадке — время для игр и новых знакомств. На спортивной — для разминки и движения после рабочего дня.</p>
+              <p>Обе площадки рядом с домом: можно ненадолго выйти с ребёнком или добавить немного активности в привычный вечер.</p>
             </div>
             <figure>
               <img src={imagePath("yard-model-1280.webp")}
@@ -136,6 +143,7 @@ export default function Home() {
         >
           <div className="interiors-intro">
             <h2 id="interiors-title" data-heading>Идеи для интерьера</h2>
+            <p>Представьте, каким будет ваш дом: мягкий свет, приятные на ощупь материалы и любимые цвета. Начните с деталей, которые делают пространство вашим.</p>
           </div>
           <div className="interior-scene">
             <img
@@ -148,6 +156,12 @@ export default function Home() {
               loading="lazy"
             />
           </div>
+          <div className="interior-notes">
+            <div><h3>Тёплая палитра</h3><p>Светлая основа, оливковые и терракотовые акценты — спокойное сочетание для отдыха.</p></div>
+            <div><h3>Живые фактуры</h3><p>Дерево, ткань и плетёные детали добавляют тепла даже лаконичному интерьеру.</p></div>
+            <div><h3>Свет под настроение</h3><p>Общий свет для повседневных дел и отдельная лампа для чтения или тихого вечера.</p></div>
+          </div>
+          <p className="interior-disclaimer">Иллюстрация — идея оформления, а не комплектация квартиры.</p>
         </section>
 
         <section className="location-section section" id="location">

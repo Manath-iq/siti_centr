@@ -24,7 +24,7 @@ export function NeighborhoodMap() {
           loading="lazy" alt="ЖК Сити Центр на Студенческой, 22. Рядом ТЦ «Сити Центр», школа № 23, детский сад «Эллюки», стадион «Нефтехимик» и парк Габдуллы Тукая." />
       </div>
       <div className="map-actions">
-        <button type="button" aria-controls="district-map" onClick={() => setZoomed(!zoomed)}>
+        <button type="button" aria-controls="district-map" aria-pressed={zoomed} onClick={() => setZoomed(!zoomed)}>
           {zoomed ? "Показать карту целиком" : "Увеличить карту"}
         </button>
         <a href="https://yandex.ru/maps/?rtext=~55.638978,51.811744&rtt=auto" target="_blank" rel="noreferrer">
